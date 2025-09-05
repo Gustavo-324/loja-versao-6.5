@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Catálogo - Sportesfc</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<div id="favoritos-painel" class="painel-lateral">
+  <button id="fechar-favoritos" class="fechar">&times;</button>
+  <h3>Meus Favoritos ❤</h3>
+  <ul id="lista-favoritos"></ul>
+</div>
+<body>
+
+<header class="navbar">
+  <div class="navbar-top">
+    <ul>
+      <li><a href="index.html">Acessibilidade</a></li>
+      <li><a href="#">Guia de produtos</a></li>
+      <li><a href="#">Acompanhe seu pedido</a></li>
+      <li><a href="#">Ajuda</a></li>
+      <li><a href="#">Junte-se a nós</a></li>
+      <li><a href="#">Entrar</a></li>
+    </ul>
+  </div>
+  <div class="navbar-main">
+    <div class="logo">
+      <img src="imagems/logo/logo final.png" alt="Logo">
+    </div>
+    <nav class="menu" aria-label="Navegação principal">
+      <a href="#">Ofertas</a>
+      <a href="#">Lançamentos</a>
+      <a href="#">Masculino</a>
+      <a href="#">Feminino</a>
+      <a href="#">Infantil</a>
+      <a href="#">SNKRS</a>
+    </nav>
+    <div class="navbar-actions">
+      <div class="search-wrapper" role="search">
+        <input type="text" placeholder="Buscar produtos, marcas, cores..." class="search" aria-label="Buscar">
+        <button id="btn-buscar" aria-label="Pesquisar">Pesquisar</button>
+      </div>
+      
+        <button class="fav-btn-navbar" onclick="toggleFavoritos()">❤</button>
+
+      <button class="cart-btn" onclick="window.location.href='carrinho.html'">
+        🛒 <span id="contador-carrinho" class="badge">0</span>
+      </button>
+    
+    </div>
+  </div>
+</header>
+
+<main class="catalogo">
+  <!-- FILTROS -->
+  <aside class="filtros">
+    <h3>Filtros</h3>
+
+    <div class="grupo">
+      <strong>Tamanho</strong>
+      <label><input type="checkbox" class="filtro" data-filtro="tamanho" value="36"> 36</label>
+      <label><input type="checkbox" class="filtro" data-filtro="tamanho" value="37"> 37</label>
+      <label><input type="checkbox" class="filtro" data-filtro="tamanho" value="38"> 38</label>
+      <label><input type="checkbox" class="filtro" data-filtro="tamanho" value="39"> 39</label>
+      <label><input type="checkbox" class="filtro" data-filtro="tamanho" value="40"> 40</label>
+      <label><input type="checkbox" class="filtro" data-filtro="tamanho" value="41"> 41</label>
+      <label><input type="checkbox" class="filtro" data-filtro="tamanho" value="42"> 42</label>
+      <label><input type="checkbox" class="filtro" data-filtro="tamanho" value="43"> 43</label>
+    </div>
+
+    <div class="grupo">
+      <strong>Classificação</strong>
+      <label><input type="checkbox" class="filtro" data-filtro="classificacao" value="masculino"> Masculino</label>
+      <label><input type="checkbox" class="filtro" data-filtro="classificacao" value="feminino"> Feminino</label>
+      <label><input type="checkbox" class="filtro" data-filtro="classificacao" value="unissex"> Unissex</label>
+    </div>
+
+    <div class="grupo">
+      <strong>Idade</strong>
+      <label><input type="checkbox" class="filtro" data-filtro="idade" value="adulto"> Adulto</label>
+      <label><input type="checkbox" class="filtro" data-filtro="idade" value="infantil"> Infantil</label>
+      <label><input type="checkbox" class="filtro" data-filtro="idade" value="juvenil"> Juvenil</label>
+    </div>
+
+    <div class="grupo">
+      <strong>Cor</strong>
+      <label><input type="checkbox" class="filtro" data-filtro="cor" value="roxo"> Roxo</label>
+      <label><input type="checkbox" class="filtro" data-filtro="cor" value="marrom"> Marrom</label>
+      <label><input type="checkbox" class="filtro" data-filtro="cor" value="preto"> Preto</label>
+      <label><input type="checkbox" class="filtro" data-filtro="cor" value="branco"> Branco</label>
+      <label><input type="checkbox" class="filtro" data-filtro="cor" value="azul"> Azul</label>
+      <label><input type="checkbox" class="filtro" data-filtro="cor" value="vermelho"> Vermelho</label>
+    </div>
+
+    <div class="grupo">
+      <strong>Estilo</strong>
+      <label><input type="checkbox" class="filtro" data-filtro="estilo" value="esportivo"> Esportivo</label>
+      <label><input type="checkbox" class="filtro" data-filtro="estilo" value="casual"> Casual</label>
+      <label><input type="checkbox" class="filtro" data-filtro="estilo" value="street"> Street</label>
+      <label><input type="checkbox" class="filtro" data-filtro="estilo" value="running"> Running</label>
+    </div>
+
+    <div class="grupo">
+      <strong>Sola</strong>
+      <label><input type="checkbox" class="filtro" data-filtro="sola" value="campo"> Campo</label>
+      <label><input type="checkbox" class="filtro" data-filtro="sola" value="quadra"> Quadra</label>
+      <label><input type="checkbox" class="filtro" data-filtro="sola" value="society"> Society</label>
+      <label><input type="checkbox" class="filtro" data-filtro="sola" value="casual"> Casual</label>
+    </div>
+
+    <div class="grupo">
+      <strong>Marca</strong>
+      <label><input type="checkbox" class="filtro" data-filtro="marca" value="nike"> Nike</label>
+      <label><input type="checkbox" class="filtro" data-filtro="marca" value="adidas"> Adidas</label>
+      <label><input type="checkbox" class="filtro" data-filtro="marca" value="puma"> Puma</label>
+      <label><input type="checkbox" class="filtro" data-filtro="marca" value="mizuno"> Mizuno</label>
+    </div>
+
+    <div class="grupo">
+      <strong>Tipo do Produto</strong>
+      <label><input type="checkbox" class="filtro" data-filtro="tipo" value="chuteira"> Chuteira</label>
+      <label><input type="checkbox" class="filtro" data-filtro="tipo" value="tenis"> Tênis</label>
+      <label><input type="checkbox" class="filtro" data-filtro="tipo" value="chinelo"> Chinelo</label>
+    </div>
+
+    <div class="grupo">
+      <strong>Preço</strong>
+      <label><input type="checkbox" class="filtro" data-filtro="preco" value="baixo"> Até R$500</label>
+      <label><input type="checkbox" class="filtro" data-filtro="preco" value="medio"> R$500 - R$1000</label>
+      <label><input type="checkbox" class="filtro" data-filtro="preco" value="alto"> Acima de R$1000</label>
+      <div class="ordenacao">
+        <strong>Ordenar</strong>
+        <select id="ordenar">
+          <option value="">Padrão</option>
+          <option value="menor-preco">Menor preço</option>
+          <option value="maior-preco">Maior preço</option>
+        </select>
+      </div>
+    </div>
+  </aside>
+
+  <!-- PRODUTOS -->
+  <div class="grid-produtos">
+    <div class="produto-card"
+         data-id="1"
+         data-tamanho="40"
+         data-classificacao="masculino"
+         data-idade="adulto"
+         data-cor="roxo"
+         data-estilo="esportivo"
+         data-sola="campo"
+         data-marca="nike"
+         data-tipo="chuteira"
+         data-preco="medio"
+         onclick="window.location.href='produto.html?id=1'">
+      <img src="imagems/produtos/vapo 15/vapor 1.png" alt="Chuteira Nike Vapor 15 Roxa">
+      <h3>Chuteira Campo Nike Air Zoom Mercurial Vapor 15 Elite FG Roxa</h3>
+      <p>R$ 799,90</p>
+    </div>
+
+    <div class="produto-card"
+         data-id="2"
+         data-tamanho="41"
+         data-classificacao="masculino"
+         data-idade="adulto"
+         data-cor="marrom"
+         data-estilo="esportivo"
+         data-sola="campo"
+         data-marca="adidas"
+         data-tipo="chuteira"
+         data-preco="medio"
+         onclick="window.location.href='produto.html?id=2'">
+      <img src="imagems/logo/produtos/adidas f50 elite.png" alt="Chuteira Adidas F50 Elite Messi">
+      <h3>Chuteira Campo Adidas F50 Primeknit Elite FG Messi</h3>
+      <p>R$ 899,90</p>
+    </div>
+
+    <div class="produto-card"
+         data-id="3"
+         data-tamanho="39"
+         data-classificacao="masculino"
+         data-idade="adulto"
+         data-cor="preto"
+         data-estilo="esportivo"
+         data-sola="campo"
+         data-marca="puma"
+         data-tipo="chuteira"
+         data-preco="alto"
+         onclick="window.location.href='produto.html?id=3'">
+      <img src="imagems/logo/produtos/chuteira puma Future 8.avif" alt="Chuteira Puma Future 8">
+      <h3>Chuteira Campo Puma Future 8 Ultimate Preto+Roxo</h3>
+      <p>R$ 1.499,90</p>
+    </div>
+
+    <div class="produto-card"
+         data-id="4"
+         data-tamanho="42"
+         data-classificacao="masculino"
+         data-idade="adulto"
+         data-cor="branco"
+         data-estilo="casual"
+         data-sola="casual"
+         data-marca="nike"
+         data-tipo="tenis"
+         data-preco="medio"
+         onclick="window.location.href='produto.html?id=4'">
+      <img src="imagems/produtos/air force/air force 1 M.PNG" alt="Nike Air Force 1 07 Masculino">
+      <h3>Tênis Nike Air Force 1 '07 Masculino</h3>
+      <p>R$ 759,99</p>
+    </div>
+
+    <div class="produto-card"
+         data-id="5"
+         data-tamanho="41"
+         data-classificacao="masculino"
+         data-idade="adulto"
+         data-cor="preto"
+         data-cor="branco"
+         data-estilo="casual"
+         data-sola="casual"
+         data-marca="nike"
+         data-tipo="tenis"
+         data-preco="medio"
+         onclick="window.location.href='produto.html?id=6'">
+      <img src="imagems/produtos/court vision/low 1.PNG" alt="Tênis Nike Court Vision Low Masculino">
+      <h3>Tênis Nike Court Vision Low Masculino</h3>
+      <p>R$ 408,49 no Pix</p>
+    </div>
+
+     <div class="produto-card"
+         data-id="6"
+         data-tamanho="41"
+         data-classificacao="masculino"
+         data-idade="adulto"
+         data-cor="branco"
+         data-estilo="casual"
+         data-sola="casual"
+         data-marca="nike"
+         data-tipo="tenis"
+         data-preco="medio"
+         onclick="window.location.href='produto.html?id=5'">
+      <img src="imagems/produtos/air max/max 1.png" alt="Nike Air Max 90 Masculino">
+      <h3>Tênis Nike Air Max 90 Masculino</h3>
+      <p>R$ 899,99</p>
+    </div>
+
+      <div class="produto-card"
+         data-id="7"
+         data-tamanho="41"
+         data-classificacao="masculino"
+         data-idade="adulto"
+         data-cor="branco"
+         data-estilo="casual"
+         data-sola="casual"
+         data-marca="nike"
+         data-tipo="tenis"
+         data-preco="medio"
+         onclick="window.location.href='produto.html?id=7'">
+      <img src="imagems/produtos/air max/max 3.png" alt="Nike Air Max 90 Masculino">
+      <h3>Tênis Nike Air Max 90 Masculino</h3>
+      <p>R$ 899,99</p>
+    </div>
+
+  </div>
+</main>
+
+<script>
+  // Filtros por preço (checkbox -> dataset.preco)
+  // Já controlado via classes "filtro" no script.js (aprimorado)
+</script>
+<script src="script.js"></script>
+<script src="script-favoritos.js"></script>
+</body>
+</html>

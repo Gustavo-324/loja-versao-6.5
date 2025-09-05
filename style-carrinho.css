@@ -1,0 +1,133 @@
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "Inter", Arial, sans-serif;
+  background:#f8f9fa;
+  color:#111;
+}
+
+/* Navbar minimalista */
+.carrinho-navbar {
+  background:#fff;
+  border-bottom:1px solid #eee;
+  display:flex; justify-content:center; align-items:center;
+  padding:12px;
+}
+.carrinho-navbar .logo { height:50px; }
+
+/* Barra de progresso */
+.checkout-steps {
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  margin:20px 0;
+}
+.checkout-steps .step {
+  padding:10px 20px;
+  border-radius:20px;
+  background:#f3f4f6;
+  font-weight:600;
+}
+.checkout-steps .step.ativo {
+  background:#111; color:#fff;
+}
+
+/* Carrinho vazio */
+.carrinho-empty {
+  text-align:center;
+  margin:60px auto;
+  max-width:500px;
+}
+.carrinho-empty h1 { margin-bottom:10px; }
+.carrinho-empty p { margin-bottom:20px; color:#555; }
+
+/* Etapas */
+.etapa {
+  max-width:900px;
+  margin:20px auto;
+  background:#fff;
+  padding:24px;
+  border-radius:16px;
+  border:1px solid #eee;
+}
+.etapa h1 { margin-bottom:16px; }
+
+/* Lista de itens */
+#lista-carrinho {
+  list-style:none;
+  margin-bottom:20px;
+}
+#lista-carrinho li {
+  display:flex; align-items:center;
+  justify-content:space-between;
+  padding:12px 0;
+  border-bottom:1px solid #eee;
+}
+#lista-carrinho img {
+  max-width:60px;
+  border-radius:8px;
+}
+#lista-carrinho .info {
+  flex:1; margin-left:12px; text-align:left;
+}
+#lista-carrinho .preco {
+  font-weight:700; margin-right:12px;
+}
+#lista-carrinho .remover {
+  background:transparent; border:none;
+  font-size:20px; color:#999; cursor:pointer;
+}
+#lista-carrinho .remover:hover { color:#e11d48; }
+
+/* Totais */
+.total { font-size:1.2rem; font-weight:700; margin-top:10px; }
+
+/* Botões */
+.btn-principal {
+  padding:14px 28px;
+  border-radius:30px;
+  background:#111; color:#fff;
+  border:none; cursor:pointer; font-weight:700;
+}
+.btn-principal:hover { background:#333; }
+.btn-secundario {
+  padding:14px 28px;
+  border-radius:30px;
+  background:#fff;
+  border:1px solid #ccc;
+  cursor:pointer;
+  font-weight:700;
+}
+.btn-secundario:hover { border-color:#111; }
+
+/* Identificação form */
+.form-nike input {
+  display:block;
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border:1px solid #ccc;
+  border-radius:8px;
+}
+
+/* Pagamento */
+.pagamento-opcoes {
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  margin:20px auto;
+}
+.pagamento-opcoes .opcao {
+  flex:1; max-width:200px;
+  padding:20px;
+  border:2px solid #eee;
+  border-radius:12px;
+  text-align:center;
+  cursor:pointer;
+  font-weight:600;
+  transition:all .2s;
+}
+.pagamento-opcoes .opcao:hover {
+  border-color:#111;
+  background:#f9fafb;
+}

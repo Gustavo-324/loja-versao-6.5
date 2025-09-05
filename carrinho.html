@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Seu Carrinho</title>
+  <link rel="stylesheet" href="style-carrinho.css">
+</head>
+<body class="carrinho-nike">
+
+  <!-- Navbar minimalista -->
+  <header class="navbar carrinho-navbar">
+    <img src="imagems/logo/logo final.png" alt="Logo" class="logo">
+  </header>
+
+  <!-- Barra de progresso -->
+  <div class="checkout-steps">
+    <div class="step ativo">1 Carrinho</div>
+    <div class="step">2 Identificação</div>
+    <div class="step">3 Pagamento</div>
+  </div>
+
+  <!-- Mensagem de carrinho vazio -->
+  <section id="carrinho-vazio" class="carrinho-empty escondido">
+    <h1>SEU CARRINHO ESTÁ VAZIO</h1>
+    <p>Navegue pelas categorias da loja ou faça uma busca pelo seu produto.</p>
+    <button class="btn-secundario" onclick="window.location.href='index.html'">Voltar para o site</button>
+  </section>
+
+  <!-- Etapa 1 - Carrinho -->
+  <section id="etapa-carrinho" class="etapa">
+    <h1>Seu Carrinho</h1>
+    <ul id="lista-carrinho"></ul>
+    <p class="total"><strong>Total: R$ <span id="total-final">0,00</span></strong></p>
+    <div class="acoes">
+      <button class="btn-secundario" onclick="window.location.href='index.html'">← Voltar para Home</button>
+      <button class="btn-principal" onclick="proximaEtapa(2)">Continuar</button>
+    </div>
+  </section>
+
+  <!-- Etapa 2 - Identificação -->
+  <section id="etapa-identificacao" class="etapa escondido">
+    <h1>Identificação</h1>
+    <form id="form-identificacao" class="form-nike">
+      <input type="text" placeholder="Nome completo" required>
+      <input type="email" placeholder="Email" required>
+      <input type="tel" placeholder="Telefone" required>
+    </form>
+    <div class="acoes">
+      <button class="btn-secundario" onclick="voltarEtapa(1)">Voltar</button>
+      <button class="btn-principal" onclick="proximaEtapa(3)">Ir para pagamento</button>
+    </div>
+  </section>
+
+  <!-- Etapa 3 - Pagamento -->
+  <section id="etapa-pagamento" class="etapa escondido">
+    <h1>Pagamento</h1>
+    <div class="pagamento-opcoes">
+      <div class="opcao">💳 Cartão de Crédito</div>
+      <div class="opcao">⚡ Pix</div>
+      <div class="opcao">📄 Boleto</div>
+    </div>
+    <div class="acoes">
+      <button class="btn-secundario" onclick="voltarEtapa(2)">Voltar</button>
+      <button class="btn-principal" onclick="finalizar()">Finalizar Pedido</button>
+    </div>
+  </section>
+
+  <script src="script-carrinho.js"></script>
+
+</body>
+</html>

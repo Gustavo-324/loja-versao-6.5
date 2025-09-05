@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Produto - Sportesfc</title>
+  <link rel="stylesheet" href="style-produto.css">
+</head>
+<body>
+  <!-- Navbar moderna -->
+  <header class="navbar">
+    <div class="navbar-top">
+      <ul>
+        <li><a href="#">Acessibilidade</a></li>
+        <li><a href="#">Ajuda</a></li>
+        <li><a href="#">Entrar</a></li>
+      </ul>
+    </div>
+    <div class="navbar-main">
+      <div class="logo">
+        <img src="imagems/logo/logo final.png" alt="Logo">
+      </div>
+      <nav class="menu">
+        <a href="index.html">Home</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="contato.html">Contato</a>
+      </nav>
+      <div class="navbar-actions">
+        <div class="search-wrapper">
+          <input type="text" placeholder="Buscar..." class="search">
+          <button>Pesquisar</button>
+        </div>
+        <button class="cart-btn" onclick="window.location.href='carrinho.html'">
+          🛒 <span id="contador-carrinho" class="badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Layout produto -->
+  <div class="container produto-layout">
+    <div class="miniaturas" id="miniaturas"></div>
+    <div class="imagem-principal">
+      <img id="img-principal" src="" alt="Imagem Principal">
+    </div>
+    <div class="detalhes">
+      <h1 id="nome-produto">Nome do Produto</h1>
+      <p id="descricao-produto">Descrição...</p>
+      <div class="preco" id="preco-produto">R$ 0,00</div>
+
+<p>Cores / Modelos:</p>
+<div class="cores" id="cores"></div>
+
+
+      <p>Tamanhos disponíveis:</p>
+      <div class="tamanhos" id="tamanhos"></div>
+
+      <button id="btn-adicionar" class="botao">Adicionar ao carrinho</button>
+      <button id="btn-favorito" class="botao">♡ Favoritar</button>
+    </div>
+  </div>
+
+  <!-- Modal/Aba de confirmação -->
+  <div id="modal-adicionado" class="modal">
+    <div class="modal-conteudo">
+      <span id="fechar-modal">&times;</span>
+      <h2>Item adicionado ao carrinho!</h2>
+      <div id="detalhes-adicionado"></div>
+      <button onclick="window.location.href='carrinho.html'">Finalizar Pedido</button>
+    </div>
+  </div>
+
+<script src="script.js"></script> <!-- já contém os produtos[] -->
+<script src="script-produtos.js"></script>
+
+</body>
+</html>

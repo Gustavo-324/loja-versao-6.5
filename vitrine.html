@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Loja Dinâmica</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f8f8f8;
+    }
+
+    header {
+      background: #003AA6;
+      padding: 15px;
+      text-align: center;
+      color: white;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      max-width: 1200px;
+      margin: 30px auto;
+      gap: 30px;
+    }
+
+    /* Galeria */
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .galeria img {
+      width: 100%;
+      border-radius: 8px;
+      background: white;
+      object-fit: cover;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .galeria img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Detalhes */
+    .detalhes {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .detalhes h1 {
+      font-size: 1.8rem;
+      margin: 0 0 10px;
+      color: #222;
+    }
+
+    .detalhes p {
+      margin: 10px 0;
+      color: #444;
+    }
+
+    .preco {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin: 20px 0;
+      color: green;
+    }
+
+    /* Tamanhos */
+    .tamanhos {
+      margin: 15px 0;
+    }
+
+    .tamanhos span {
+      display: inline-block;
+      border: 1px solid #ccc;
+      padding: 8px 12px;
+      margin: 5px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tamanhos span:hover {
+      background: #003AA6;
+      color: white;
+      border-color: #003AA6;
+    }
+
+    /* Botão */
+    .botao {
+      display: inline-block;
+      background: black;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .botao:hover {
+      background: #333;
+    }
+
+    /* Lista de produtos */
+    .produtos {
+      max-width: 1200px;
+      margin: 20px auto;
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .produto-card {
+      background: white;
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      cursor: pointer;
+      text-align: center;
+      width: 200px;
+      transition: transform 0.2s;
+    }
+
+    .produto-card:hover {
+      transform: scale(1.05);
+    }
+
+    .produto-card img {
+      width: 100%;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Minha Loja</h1>
+  </header>
+
+  <!-- Cards de produtos -->
+  <div class="produtos">
+    <div class="produto-card" onclick="mostrarProduto(0)">
+      <img src="img/produto1a.jpg" alt="Produto 1">
+      <h3>Tênis Baroque Brown</h3>
+      <p>R$ 599,90</p>
+    </div>
+    <div class="produto-card" onclick="mostrarProduto(1)">
+      <img src="img/produto2a.jpg" alt="Produto 2">
+      <h3>Tênis White Edition</h3>
+      <p>R$ 499,90</p>
+    </div>
+  </div>
+
+  <!-- Visualização do produto -->
+  <div class="container">
+    
+    <!-- Galeria -->
+    <div class="galeria" id="galeria"></div>
+
+    <!-- Detalhes -->
+    <div class="detalhes">
+      <h1 id="nome-produto">Nome do Produto</h1>
+      <p id="descricao-produto">Descrição breve do produto.</p>
+      <div class="preco" id="preco-produto">R$ 0,00</div>
+
+      <p>Selecione um tamanho:</p>
+      <div class="tamanhos" id="tamanhos"></div>
+
+      <a href="#" class="botao">Adicionar ao carrinho</a>
+    </div>
+
+  </div>
+
+  <script>
+    // Banco de dados de produtos
+    const produtos = [
+      {
+        nome: "Tênis Baroque Brown",
+        descricao: "Tênis premium marrom com detalhes brancos, confortável e estiloso.",
+        preco: "R$ 599,90",
+        tamanhos: ["37", "38", "39", "40", "41", "42"],
+        imagens: ["img/produto1a.jpg","img/produto1b.jpg","img/produto1c.jpg","img/produto1d.jpg"]
+      },
+      {
+        nome: "Tênis White Edition",
+        descricao: "Tênis branco clássico, combina com qualquer estilo.",
+        preco: "R$ 499,90",
+        tamanhos: ["36", "37", "38", "39", "40"],
+        imagens: ["img/produto2a.jpg","img/produto2b.jpg","img/produto2c.jpg"]
+      }
+    ];
+
+    // Função para exibir produto
+    function mostrarProduto(index) {
+      const produto = produtos[index];
+
+      document.getElementById("nome-produto").innerText = produto.nome;
+      document.getElementById("descricao-produto").innerText = produto.descricao;
+      document.getElementById("preco-produto").innerText = produto.preco;
+
+      // Atualizar tamanhos
+      const tamanhosDiv = document.getElementById("tamanhos");
+      tamanhosDiv.innerHTML = "";
+      produto.tamanhos.forEach(tam => {
+        const span = document.createElement("span");
+        span.innerText = tam;
+        tamanhosDiv.appendChild(span);
+      });
+
+      // Atualizar imagens
+      const galeriaDiv = document.getElementById("galeria");
+      galeriaDiv.innerHTML = "";
+      produto.imagens.forEach(img => {
+        const image = document.createElement("img");
+        image.src = img;
+        galeriaDiv.appendChild(image);
+      });
+    }
+
+    // Mostrar primeiro produto ao carregar
+    mostrarProduto(0);
+  </script>
+
+</body>
+</html>
